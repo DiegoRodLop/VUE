@@ -1,15 +1,17 @@
 <template>
-  <img alt="Vue logo" src="./assets/logo.png">
-  <HelloWorld msg="Welcome to Your Vue.js App"/>
+  <h2>Buscar usuario de GitHub</h2>
+  <GitHub>
+
+  </GitHub>
 </template>
 
 <script>
-import HelloWorld from './components/HelloWorld.vue'
+import GitHub from "./components/GitHub.vue"
 
 export default {
   name: 'App',
   components: {
-    HelloWorld
+    GitHub
   }
 }
 </script>
