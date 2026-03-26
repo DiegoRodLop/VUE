@@ -1,14 +1,11 @@
 <template>
-    <div class="repositorios">
-        <a :href="repo.html_url" :title="repo.description">{{ repo.full_name }}</a>
-        <span style="text-align: right">{{ repo.forks_count }}</span>
-    </div>
-   
+    <a :href="repo.html_url" :title="repo.description">{{ repo.full_name }}</a>
+    <span>{{ repo.forks_count }}</span>
+    <br />
   
 </template>
 
 <script>
-
 export default {
   name: 'GitHubRepo',
   props: {

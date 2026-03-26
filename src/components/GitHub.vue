@@ -1,19 +1,20 @@
 <template>
     <input type="text" @keydown.enter="obtenerUsuario" v-model="user" :disabled="loading">
     <div v-if="fail">
-        <p>{{ error }}</p>
+        {{ error }}
     </div>
     <div v-if="userValid">
         <img :src="userData.avatar_url">
+        <br />
         <p>{{ userData.login }}</p>
+        <br />
         <a :href="userData.html_url">Enlace a GitHub</a>
         <br />
-        <br/>
         <button @click="obtenerRepositorios">Repositorios</button>
     </div>
     <div v-if="repoValid && userValid">
-        <h2>Repositorios</h2>
-        <GitHubRepo v-for="repo in repoData" :key="repo.id" :repo="repo">
+        <h3>Repositorios</h3>
+        <GitHubRepo v-for="repo in repos" :key="repo.id" :repo="repo">
 
         </GitHubRepo>
     </div>
@@ -21,86 +22,70 @@
 </template>
 
 <script>
-import GitHubRepo from "./GitHubRepo.vue";
+import GitHubRepo from './GitHubRepo.vue';
 
 export default {
   name: 'GitHub',
-  data(){
-    return{
-        user: "",
-        userData: {},
-        userValid:false,
-        repoData: {},
-        repoValid: false,
-        fail: false
-    } 
-  },
-  methods: {
-        obtenerUsuario: async function (event) {
-
-            event.preventDefault();
-            this.error = "";
-            this.userValid = false;
-            this.repoValid = false;
-
-            const url = "https://api.github.com/users/" + this.user;
-
-            try{
-                const response = await fetch(url);
-
-                if(!response.ok){
-                    this.error = "El usuario no existe";
-                    this.userValid = false;
-                    this.fail = true;
-                    return;
-                }
-
-                const data = await response.json();
-                this.userData = data;
-                this.userValid = true;
-                this.fail = false;
-            }
-            catch(err){
-                this.err = "El sistema ha fallado";
-                this.fail = true;
-                console.log(err);
-            }
-        },
-
-        obtenerRepositorios: async function (events) {
-
-            events.preventDefault();
-            this.repoValid = false;
-            this.fail = false;
-            this.error = "";
-
-            const response = await fetch(this.userData.repos_url);
-
-            try{
-                if(!response.ok){
-                    this.error = "No tiene repositorios"
-                    this.fail = true;
-                    return;
-                }
-
-                const data = await response.json();
-                this.repoData = data;
-                this.repoValid = true;
-                this.fail = false;
-            }
-            catch(err){
-                this.err = "El sistema ha fallado";
-                this.fail = true;
-                console.log(err);
-            }
-
-            
-        }
-  },
-
   components: {GitHubRepo},
   props: {
+  },
+  data: function(){
+    return {
+        user: "",
+        userData: [],
+        userValid: false,
+        repos: [],
+        repoValid: false,
+        fail: false,
+        error: ""
+    }
+  },
+  methods: {
+
+    obtenerUsuario: async function(event){
+        event.preventDefault();
+
+        const url = "https://api.github.com/users/" + this.user;
+
+        const response = await fetch(url);
+
+        if(!response.ok){
+            this.fail = true;
+            this.error = "El usuario no se encuentra";
+            this.userValid = false
+        }
+
+        this.userValid = true;
+
+        const data = await response.json();
+
+        this.userData = data;
+        this.fail = false;
+    },
+
+    obtenerRepositorios: async function(event){
+
+        event.preventDefault();
+        const url = this.userData.repos_url;
+
+        const response = await fetch(url);
+
+        if(!response.ok){
+            this.fail = true;
+            this.error = "No tiene repositorios";
+            this.repoValid = false;
+        }
+
+        this.repoValid = true;
+
+        const data = await response.json();
+
+        this.repos = data;
+        this.fail = false;
+
+    }
   }
+  
 }
 </script>
 

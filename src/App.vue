@@ -1,12 +1,12 @@
 <template>
-  <h2>Buscar usuario de GitHub</h2>
+  <H2>Buscar usuarios en GitHub</H2>
   <GitHub>
 
   </GitHub>
 </template>
 
 <script>
-import GitHub from "./components/GitHub.vue"
+import GitHub from './components/GitHub.vue';
 
 export default {
   name: 'App',
